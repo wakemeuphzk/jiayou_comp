@@ -49,6 +49,30 @@
         </view>
         <uni-icons type="right" size="16" color="#999"></uni-icons>
       </view>
+
+      <view class="menu-item" @click="handleNavigate('/pages/finance/overview')" v-if="hasPermission('company:finance:view')">
+        <view class="menu-left">
+          <image class="menu-icon" src="/static/images/ic_money.png" mode="aspectFit"></image>
+          <text class="menu-text">企业财务</text>
+        </view>
+        <uni-icons type="right" size="16" color="#999"></uni-icons>
+      </view>
+
+      <view class="menu-item" @click="handleNavigate('/pages/service-category/tree')" v-if="hasPermission('service:category:list')">
+        <view class="menu-left">
+          <image class="menu-icon" src="/static/images/ic_list.png" mode="aspectFit"></image>
+          <text class="menu-text">服务类目</text>
+        </view>
+        <uni-icons type="right" size="16" color="#999"></uni-icons>
+      </view>
+
+      <view class="menu-item" @click="handleNavigate('/pages/city/opened-list')" v-if="hasPermission('city:list')">
+        <view class="menu-left">
+          <image class="menu-icon" src="/static/images/ic_city.png" mode="aspectFit"></image>
+          <text class="menu-text">城市管理</text>
+        </view>
+        <uni-icons type="right" size="16" color="#999"></uni-icons>
+      </view>
     </view>
 
     <!-- 系统功能 -->

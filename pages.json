@@ -77,6 +77,27 @@
       "style": {
         "navigationBarTitleText": "我的"
       }
+    },
+    {
+      "path": "pages/finance/overview",
+      "style": {
+        "navigationBarTitleText": "财务概览",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/service-category/tree",
+      "style": {
+        "navigationBarTitleText": "服务类目",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/city/opened-list",
+      "style": {
+        "navigationBarTitleText": "城市管理",
+        "enablePullDownRefresh": true
+      }
     }
   ],
   "tabBar": {
@@ -113,7 +134,7 @@
   },
   "globalStyle": {
     "navigationBarTextStyle": "black",
-    "navigationBarTitleText": "家政管理平台",
+    "navigationBarTitleText": "家互通家政管理平台",
     "navigationBarBackgroundColor": "#F8F8F8",
     "backgroundColor": "#F8F8F8"
   },

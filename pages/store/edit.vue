@@ -106,7 +106,8 @@
 </template>
 
 <script setup>
-import { ref, computed, onLoad } from 'vue'
+import { ref, computed } from 'vue'
+import { onLoad } from '@dcloudio/uni-app'
 import { getStoreDetail, createStore, updateStore } from '@/api/store'
 import { validatePhone } from '@/utils/validator'
 

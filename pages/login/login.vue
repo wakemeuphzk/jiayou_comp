@@ -2,7 +2,7 @@
   <view class="login-container">
     <view class="logo-wrapper">
       <image class="logo" src="/static/logo.png" mode="aspectFit"></image>
-      <text class="app-name">家政管理平台</text>
+      <text class="app-name">家护通家政管理平台</text>
       <text class="app-desc">企业管理端</text>
     </view>
 

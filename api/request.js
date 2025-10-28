@@ -8,13 +8,15 @@ class Request {
 
   // 请求拦截
   interceptRequest(config) {
+    // 确保 header 对象存在
+    if (!config.header) {
+      config.header = {}
+    }
+
     // 添加 Token
     const token = uni.getStorageSync('token')
     if (token) {
-      config.header = {
-        ...config.header,
-        'Authorization': `Bearer ${token}`
-      }
+      config.header['Authorization'] = `Bearer ${token}`
     }
 
     // 添加 Content-Type
@@ -31,27 +33,6 @@ class Request {
     }
 
     return config
-  }
-
-  // 响应拦截
-  interceptResponse(response) {
-    uni.hideLoading()
-
-    const { statusCode, data } = response
-
-    // HTTP状态码错误
-    if (statusCode !== 200) {
-      this.handleHttpError(statusCode)
-      return Promise.reject(response)
-    }
-
-    // 业务状态码错误
-    if (data.code !== 200) {
-      this.handleBusinessError(data)
-      return Promise.reject(data)
-    }
-
-    return data.data
   }
 
   // 处理HTTP错误
@@ -106,10 +87,26 @@ class Request {
         ...config,
         timeout: this.timeout,
         success: (res) => {
-          // 响应拦截
-          this.interceptResponse(res)
-            .then(data => resolve(data))
-            .catch(err => reject(err))
+          uni.hideLoading()
+          
+          const { statusCode, data } = res
+
+          // HTTP状态码错误
+          if (statusCode !== 200) {
+            this.handleHttpError(statusCode)
+            reject(res)
+            return
+          }
+
+          // 业务状态码错误
+          if (data.code !== 200) {
+            this.handleBusinessError(data)
+            reject(data)
+            return
+          }
+
+          // 成功返回数据
+          resolve(data.data)
         },
         fail: (err) => {
           uni.hideLoading()
